@@ -95,9 +95,9 @@ func desiredRouterCertsGlobalSecret(secrets []corev1.Secret, ingresses []operato
 			},
 			Data: map[string][]byte{
 				ingresses[i].Status.Domain: bytes.Join([][]byte{
-					cert.Data["tls.crt"],
+					bytes.TrimRight(cert.Data["tls.crt"], "\n"),
 					cert.Data["tls.key"],
-				}, nil),
+				}, []byte("\n")),
 			},
 		}, nil
 	}

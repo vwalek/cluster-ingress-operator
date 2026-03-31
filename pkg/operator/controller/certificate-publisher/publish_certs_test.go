@@ -104,13 +104,13 @@ func Test_desiredRouterCertsGlobalSecret(t *testing.T) {
 		s1              = newSecret("s1")
 		s2              = newSecret("s2")
 		defaultCertData = bytes.Join([][]byte{
-			defaultCert.Data["tls.crt"],
+			bytes.TrimRight(defaultCert.Data["tls.crt"], "\n"),
 			defaultCert.Data["tls.key"],
-		}, nil)
+		}, []byte("\n"))
 		customDefaultCertData = bytes.Join([][]byte{
-			customDefaultCert.Data["tls.crt"],
+			bytes.TrimRight(customDefaultCert.Data["tls.crt"], "\n"),
 			customDefaultCert.Data["tls.key"],
-		}, nil)
+		}, []byte("\n"))
 	)
 	testCases := []struct {
 		description string
